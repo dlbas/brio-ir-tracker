@@ -1,0 +1,61 @@
+# Compiled output and optional third-party modules
+bin/
+obj/
+/vendor/
+/artifacts/
+TestResults/
+*.exe
+*.dll
+*.pdb
+*.nupkg
+*.zip
+
+# IDE, OS and local diagnostics
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userprefs
+*.log
+*.dmp
+*.bak
+*.tmp
+*~
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local secrets and signing material
+.env
+.env.*
+!.env.example
+*.local
+*.local.*
+secrets/
+credentials.json
+secrets.json
+*.pfx
+*.p12
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# OpenTrack exports can contain device IDs. Allow only the reviewed profiles.
+*.ini
+!/profiles/BRIO-IR-UDP.ini
+!/profiles/BRIO-Video-Left.ini
+!/profiles/BRIO-Video-Right.ini
+
+# Camera captures and LTspice simulation output
+/captures/
+/recordings/
+*.mp4
+*.avi
+*.mkv
+*.raw
+*.op.raw
+*.net
+*.plt
+*.fft

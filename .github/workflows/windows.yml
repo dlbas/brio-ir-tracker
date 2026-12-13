@@ -1,0 +1,35 @@
+name: Windows build and tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install pinned Windows x64 formatter
+        shell: pwsh
+        run: |
+          $archive = "$env:RUNNER_TEMP\formatter.zip"
+          $url = 'https://files.pythonhosted.org/packages/bd/ee/656287efdf58dccc7a7299fab547fe1313b49ca1ea1607ea475b262d640f/clang_format-20.1.8-py2.py3-none-win_amd64.whl'
+          Invoke-WebRequest -Uri $url -OutFile $archive
+          if ((Get-FileHash $archive).Hash -ne '346ac8cab571eaba4d6b89dfa30fdbbc512db82a66ab0eeb1763cacc5977e325') {
+            throw 'Unexpected formatter SHA-256'
+          }
+          Expand-Archive $archive "$env:RUNNER_TEMP\formatter"
+
+      - name: Check formatting, compile and run synthetic tests
+        shell: pwsh
+        run: |
+          $formatter = "$env:RUNNER_TEMP\formatter\clang_format\data\bin\clang-format.exe"
+          .\build.ps1 -Lint -Test -Formatter $formatter

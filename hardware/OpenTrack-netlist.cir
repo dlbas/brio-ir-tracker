@@ -1,0 +1,16 @@
+* OpenTrack - two AA cells in series, switch closed
+Vpack cell 0 3
+Rpack cell rail 0.3
+R1 rail a1 {Rled}
+D1 a1 0 SFH485P
+R2 rail a2 {Rled}
+D2 a2 0 SFH485P
+R3 rail a3 {Rled}
+D3 a3 0 SFH485P
+.param Rled=68
+.model SFH485P D(Is=4.9134e-13 N=2 Rs=1.53 Tnom=27)
+.temp 27
+.dc Vpack 1.8 3.3 0.01
+.meas dc LED_3V FIND I(D1) AT=3
+.meas dc Pack_3V FIND I(Rpack) AT=3
+.end
