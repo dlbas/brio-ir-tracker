@@ -13,7 +13,9 @@ feeds grayscale video to PointTracker through OBS Virtual Camera.
 | Track head position and rotation | `BrioVideo.exe` | OBS Virtual Camera, OpenTrack and a [clip profile](profiles/) |
 | Test yaw and pitch on a breadboard | `BrioVideo.exe --udp` | OpenTrack with [the UDP profile](profiles/BRIO-IR-UDP.ini) |
 
-Start with [the Windows build](#build-on-windows-x64), then [configure OpenTrack](#track-in-opentrack).
+Download the [Windows x64 release](https://github.com/dlbas/brio-ir-tracker/releases/tag/v1.0.0) and follow the [quick start](QUICKSTART.md). The ZIP requires a separate OBS Virtual Camera installation for PointTracker.
+
+To build from source, start with [the Windows build](#build-on-windows-x64), then [configure OpenTrack](#track-in-opentrack).
 Building a clip? The [LTspice files](hardware/) let you compare LED currents before soldering.
 
 Video stays on your PC. The app does not record frames. Other local applications
